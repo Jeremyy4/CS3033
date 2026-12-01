@@ -1,0 +1,55 @@
+uniprot_id,pmid,mutation,uniprot_position,model_residue,matches_wild_type,direction,go_name,model
+P16435,15793702,A115V,112,A,True,-,NADPH-hemoprotein reductase activity,AF-P16435-F1
+P16435,15793702,T142A,139,T,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,Q153R,150,Q,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,Y181D,178,Y,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,P228L,225,P,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,M263V,260,M,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,F276V,276,F,True,-,NADPH-hemoprotein reductase activity,AF-P16435-F1
+P16435,15793702,A287P,284,A,True,-,"oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen, NAD(P)H as one donor, and incorporation of two atoms of oxygen into one donor",AF-P16435-F1
+P16435,15793702,R316W,313,R,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,G413S,410,G,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,R457H,454,R,True,-,"oxidoreductase activity, acting on paired donors, with incorporation or reduction of molecular oxygen, NAD(P)H as one donor, and incorporation of two atoms of oxygen into one donor",AF-P16435-F1
+P16435,15793702,Y459H,456,Y,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,V492E,489,V,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,A503V,500,A,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,G504R,501,G,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,G539R,536,G,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,L565P,562,L,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,C569Y,566,C,True,-,NADP binding,AF-P16435-F1
+P16435,15793702,V608F,605,V,True,-,NADPH-hemoprotein reductase activity,AF-P16435-F1
+P16435,15793702,V631I,628,V,True,-,NADP binding,AF-P16435-F1
+Q03530,16361710,Y22A,22,Y,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,R41A,41,R,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,F98A,98,F,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,R147A,147,R,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,T155A,155,T,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,E156A,156,E,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,E156Q,156,E,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,E156D,156,E,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,E157A,157,E,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,E157D,157,E,True,+,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,Y160A,160,Y,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,T161A,161,T,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,F190A,190,F,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,H194A,194,H,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,H196A,196,H,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,H197A,197,H,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,E200A,200,E,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,T237A,237,T,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,H248A,248,H,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,C251A,251,C,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q03530,16361710,N252A,252,N,True,-,metalloendopeptidase activity,AF-Q03530-F1
+Q0P6M7,18422345,Q32A,32,Q,True,-,nucleobase binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,F41A,41,F,True,-,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,N44A,44,N,True,-,nucleobase binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,K46A,46,K,True,O,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,Y47A,47,Y,True,-,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,K194A,194,K,True,-,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,D232A,232,D,True,-,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,N233A,233,N,True,-,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,Q236A,236,Q,True,-,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,H239A,239,H,True,-,catalytic activity,AF-Q0P6M7-F1
+Q0P6M7,18422345,N240A,240,N,True,O,binding,AF-Q0P6M7-F1
+Q0P6M7,18422345,H276A,276,H,True,-,pyridoxine 4-dehydrogenase (NADP+) activity,AF-Q0P6M7-F1
+Q0P6M7,18422345,R293A,293,R,True,-,binding,AF-Q0P6M7-F1

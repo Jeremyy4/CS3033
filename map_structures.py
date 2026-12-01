@@ -2,6 +2,7 @@ import argparse
 import csv
 import html
 import json
+from urllib.parse import quote
 from collections import defaultdict
 from pathlib import Path
 
@@ -9,6 +10,7 @@ import requests
 
 ALPHAFOLD_API = "https://alphafold.ebi.ac.uk/api/prediction/{acc}"
 UNIPROT_SEARCH = "https://rest.uniprot.org/uniprotkb/search"
+ICN3D = "https://www.ncbi.nlm.nih.gov/Structure/icn3d/"
 THREE_TO_ONE = {
     "ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q", "GLU": "E",
     "GLY": "G", "HIS": "H", "ILE": "I", "LEU": "L", "LYS": "K", "MET": "M", "PHE": "F",
@@ -57,6 +59,21 @@ def read_ca(pdb_text):
     return residues
 
 
+def icn3d_link(acc, spots):
+    cmds = ["set background white", "color dddddd"]
+    groups = defaultdict(list)
+    for sp in spots:
+        groups[sp["color"]].append(sp)
+    for n, (color, group) in enumerate(sorted(groups.items())):
+        resis = ",".join(str(sp["resi"]) for sp in group)
+        cmds += [f"select :{resis} | name group{n + 1}", f"color {color.lstrip('#')}", "style sidec stick"]
+    for sp in spots:
+        cmds.append(f"add label {sp['label']} | x {sp['x']:.3f} y {sp['y']:.3f} z {sp['z']:.3f}"
+                    f" | color #000000 | background #ffffff | type custom")
+    cmds.append("clear all")
+    return f"{ICN3D}?afid={acc}&command=" + quote("; ".join(cmds), safe="")
+
+
 def write_viewer(path, acc, model_name, pdb_text, spots, viewer_js):
     rows = "".join(
         f"<tr><td>{html.escape(s['label'])}</td><td>{s['resi']}</td>"
@@ -80,6 +97,7 @@ td, th {{ border-bottom: 1px solid #ddd; padding: 4px 10px; text-align: left; }}
 <span class="dot" style="background:{COLORS['O']}"></span>about the same
 <span class="dot" style="background:{COLORS['mixed']}"></span>mixed (different changes at one spot)
 <span class="dot" style="background:{COLORS['unknown']}"></span>no label</p>
+<p><a href="{html.escape(icn3d_link(acc, spots))}" target="_blank">Open this protein in iCn3D</a> (needs internet)</p>
 <div id="v"></div>
 <table><tr><th>Mutation</th><th>Position</th><th>Effect</th><th>GO term</th><th>Paper</th></tr>{rows}</table>
 <script>{viewer_js}</script>
@@ -143,7 +161,7 @@ def main():
     out_dir.mkdir(exist_ok=True)
     viewer_js = (Path(__file__).with_name("viewer") / "3Dmol-min.js").read_text(encoding="utf-8")
 
-    table = []
+    table, links = [], []
     for acc in chosen:
         muts = by_protein.get(acc, [])
         local = Path(args.local_pdb) / f"{acc}.pdb" if args.local_pdb else None
@@ -191,8 +209,14 @@ def main():
         print(f"{acc}: {model_name} | mutations {len(muts)}, right letter at that spot {matched}/{len(muts)}"
               f" | experimental PDB entries in UniProt: {len(pdb_ids)}"
               + (f" ({', '.join(pdb_ids[:5])}{', ...' if len(pdb_ids) > 5 else ''})" if pdb_ids else ""))
-        print(f"   open {out_dir / (acc + '.html')} in a browser, or {out_dir / (acc + '.spt')} in Jmol")
+        link = icn3d_link(acc, spots)
+        links.append(f"{acc}\n{link}\n")
+        print(f"   iCn3D: {link[:90]}...")
+        print(f"   or open {out_dir / (acc + '.html')} in a browser (works without internet)")
 
+    if links:
+        (out_dir / "icn3d_links.txt").write_text("\n".join(links), encoding="utf-8")
+        print(f"\nAll iCn3D links saved in {out_dir / 'icn3d_links.txt'}: open that file and click a link.")
     if table:
         with open("structure_map.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(table[0]))
